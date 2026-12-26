@@ -1,7 +1,7 @@
 name: Requisition test (Selenium)
 on:
   push:
-    paths: ["03-requisition-tests/selenium/**", ".github/workflows/selenium.yml"]
+    paths: ["Automated_Test_Case_Examples/Selenium/**", "Automated_Test_Case_Examples/demo-app/**", ".github/workflows/selenium.yml"]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: 03-requisition-tests/selenium
+        working-directory: Automated_Test_Case_Examples/Selenium
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,5 +25,5 @@ jobs:
         with:
           name: test-evidence
           path: |
-            03-requisition-tests/selenium/evidence
-            03-requisition-tests/selenium/results.xml
+            Automated_Test_Case_Examples/Selenium/evidence
+            Automated_Test_Case_Examples/Selenium/results.xml

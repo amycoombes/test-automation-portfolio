@@ -8,7 +8,7 @@ How I take a test from "can we automate this?" to an approved, repeatable test, 
 |---|---|---|
 | 1. [Application suitability](01-application-suitability) | Can the tool capture every type of object this application uses? | [Template](01-application-suitability/Application_Suitability_Analysis_TEMPLATE.xlsx) · [Example](01-application-suitability/Application_Suitability_Analysis_EXAMPLE.xlsx) |
 | 2. [Test case feasibility](02-test-case-feasibility) | Is this test a good candidate, and should it be split? | [Template](02-test-case-feasibility/Test_Case_Feasibility_TEMPLATE.xlsx) · [Example](02-test-case-feasibility/Test_Case_Feasibility_EXAMPLE.xlsx) |
-| 3. [Requisition tests](03-requisition-tests) | How does one scenario look in five tools? | [Playwright](03-requisition-tests/playwright) · [Selenium](03-requisition-tests/selenium/test_create_requisition.py) · [Worksoft](03-requisition-tests/worksoft/Worksoft_Create_Requisition.xlsx) · [Panaya](03-requisition-tests/panaya/Panaya_Create_Requisition.xlsx) · [Tricentis Tosca](03-requisition-tests/tricentis-tosca/Tosca_Create_Requisition.xlsx) |
+| 3. [Automated test case examples](Automated_Test_Case_Examples) | How does one scenario look in five tools, on SAP and Oracle? | [Playwright](Automated_Test_Case_Examples/Playwright) · [Selenium](Automated_Test_Case_Examples/Selenium) · [Worksoft](Automated_Test_Case_Examples/Worksoft) · [Panaya](Automated_Test_Case_Examples/Panaya) · [Tricentis Tosca](Automated_Test_Case_Examples/Tricentis_Tosca) |
 | 4. [Business sign-off](04-business-sign-off) | Does the business owner accept the test? | [Template](04-business-sign-off/Business_Sign_Off_TEMPLATE.docx) · [Example](04-business-sign-off/Business_Sign_Off_EXAMPLE.docx) |
 | 5. [Strategy and traceability](05-strategy-and-traceability) | What is tested where, and is every requirement covered? | [Test strategy](05-strategy-and-traceability/Test_Strategy.md) · [Traceability](05-strategy-and-traceability/Requirements_Traceability.md) |
 
@@ -26,13 +26,13 @@ For the engineer assigned a test, completed while running it by hand. Each step 
 
 ![Step walkthrough with a split](docs/images/feasibility-steps.png)
 
-## 3. One requisition, five tools
+## 3. Automated test case examples
 
-The same eight steps for SAP and Oracle Fusion in Playwright, Selenium, Worksoft Certify, Panaya and Tricentis Tosca. The [comparison](03-requisition-tests) covers how each tool finds objects, waits, handles data and stores the requisition number.
+The same eight steps for SAP and Oracle Fusion in Playwright, Selenium, Worksoft Certify, Panaya and Tricentis Tosca. Each tool has a folder, with SAP and Oracle folders inside it. The [comparison](Automated_Test_Case_Examples) covers how each tool finds objects, waits, handles data and stores the requisition number.
 
 The Playwright and Selenium tests run against a small demo app, so anyone can try them. They have not been run against live SAP or Oracle systems. The other three are build specifications.
 
-[Playwright](03-requisition-tests/playwright) is written in TypeScript with page objects, and adds API tests for creating, submitting and refusing requisitions.
+[Playwright](Automated_Test_Case_Examples/Playwright) is written in TypeScript with page objects, and adds API tests for creating, submitting and refusing requisitions.
 
 ![Requisition found in the demo app](docs/images/selenium-saved-requisition.png)
 

@@ -20,7 +20,7 @@ Show, before each release, that requesters can raise a correct requisition and t
 |---|---|---|---|
 | API | Saved data, refused requests and sign-in. Fast and precise | Playwright | Every change |
 | Screens | One full journey per application, and one refused request | Playwright, Selenium | Every change |
-| Packaged tool | The same journey, for teams that own Worksoft, Panaya or Tosca | See the [comparison](../03-requisition-tests) | Regression cycle |
+| Packaged tool | The same journey, for teams that own Worksoft, Panaya or Tosca | See the [comparison](../Automated_Test_Case_Examples) | Regression cycle |
 | Manual | New features, usability and anything the feasibility sheet rejects | Test cases | As needed |
 
 Detailed checks belong at API level. Screen tests are slower and break more easily, so they cover the journey and not every combination.

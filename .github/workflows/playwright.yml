@@ -2,8 +2,8 @@ name: Requisition tests (Playwright)
 on:
   push:
     paths:
-      - "03-requisition-tests/playwright/**"
-      - "03-requisition-tests/selenium/demo-app/**"
+      - "Automated_Test_Case_Examples/Playwright/**"
+      - "Automated_Test_Case_Examples/demo-app/**"
       - "05-strategy-and-traceability/**"
       - ".github/workflows/playwright.yml"
   pull_request:
@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: 03-requisition-tests/playwright
+        working-directory: Automated_Test_Case_Examples/Playwright
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,4 +31,4 @@ jobs:
         if: always()
         with:
           name: playwright-report
-          path: 03-requisition-tests/playwright/playwright-report
+          path: Automated_Test_Case_Examples/Playwright/playwright-report
