@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo requisition app</title>
+<style>
+ body{font:16px/1.5 Arial,sans-serif;margin:0;color:#1d2733;background:#f4f6f8}
+ header{background:#1f3a4d;color:#fff;padding:12px 24px}
+ header small{display:block;opacity:.85}
+ main{max-width:760px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+ .row{display:flex;align-items:center;margin:10px 0}.row label{width:220px}
+ .row input{flex:1;padding:8px;font:inherit}
+ button{font:inherit;padding:9px 16px;margin:12px 8px 0 0;cursor:pointer}
+ table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border-bottom:1px solid #ccd4db;padding:8px;text-align:left}
+ [role=progressbar]{position:fixed;inset:0;background:rgba(255,255,255,.75);display:grid;place-items:center}
+ [role=status]{background:#e3f1e6;padding:10px;margin-bottom:12px}[role=alert]{background:#fbe5e3;padding:10px;margin-bottom:12px}
+ [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>Demo requisition app: <span id="flow"></span><small>A stand-in for practice runs. Not SAP or Oracle software.</small></header>
+<main></main>
+<div role="progressbar" aria-label="Loading" hidden>Loading...</div>
+<script>
+// Behaves like an ERP web screen in the ways that break weak tests:
+// element ids change on every load, and each action has a variable delay.
+const FLOWS = {
+  sap: {name:"SAP-style flow", start:"Create Own Item", cart:"View Cart", submit:"Order", list:"My Purchase Requisitions",
+    fields:["Description","Material Group","Quantity","Unit","Valuation Price","Currency","Delivery Date","Plant"],
+    desc:"Description", qty:"Quantity", price:"Valuation Price", cur:"Currency",
+    number:()=>"00"+(10000000+Math.floor(Math.random()*899999)), message:n=>`Purchase requisition ${n} created`, status:"In Approval"},
+  oracle: {name:"Oracle-style flow", start:"Create Noncatalog Request", cart:"View Cart", submit:"Submit", list:"My Recent Requisitions",
+    fields:["Item Description","Item Type","Category Name","Quantity","UOM","Price","Currency","Requested Delivery Date"],
+    desc:"Item Description", qty:"Quantity", price:"Price", cur:"Currency",
+    number:()=>"REQ-"+(200000+Math.floor(Math.random()*99999)), message:n=>`Requisition ${n} submitted`, status:"Pending Approval"}
+};
+const f = FLOWS[new URLSearchParams(location.search).get("app")] || FLOWS.sap;
+const main = document.querySelector("main"), busy = document.querySelector("[role=progressbar]");
+const id = () => "__xmlview" + Math.random().toString(36).slice(2,8);
+const money = n => n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const el = (tag, text, attrs={}) => { const e=document.createElement(tag); e.textContent=text||""; for(const k in attrs) e.setAttribute(k,attrs[k]); return e; };
+let cart = null, placed = [];
+document.getElementById("flow").textContent = f.name;
+
+function go(draw){ busy.hidden=false; setTimeout(()=>{ main.replaceChildren(); draw(); busy.hidden=true; }, 300+Math.random()*900); }
+function button(text, fn){ const b=el("button",text,{id:id(),type:"button"}); b.onclick=fn; main.append(b); }
+function table(head, rows){ const t=el("table"); [head,...rows].forEach((r,i)=>{ const tr=el("tr"); r.forEach(c=>tr.append(el(i?"td":"th",c))); t.append(tr); }); main.append(t); }
+
+function home(){ main.append(el("h1","Requisitions")); button(f.start,()=>go(form)); button(f.list,()=>go(list)); }
+function form(){
+  main.append(el("h1",f.start)); const inputs={};
+  f.fields.forEach(name=>{ const i=id(), row=el("div","",{class:"row"}); inputs[name]=el("input","",{id:i,type:"text"}); row.append(el("label",name,{for:i}),inputs[name]); main.append(row); });
+  button("Add to Cart",()=>{
+    const missing=f.fields.filter(n=>!inputs[n].value.trim());
+    document.querySelector("[role=alert]")?.remove();
+    if(missing.length){ main.prepend(el("div","Enter a value for: "+missing.join(", "),{role:"alert"})); return; }
+    const q=+inputs[f.qty].value, p=+inputs[f.price].value;
+    cart={desc:inputs[f.desc].value, qty:q, total:money(q*p)+" "+inputs[f.cur].value};
+    go(()=>{ main.append(el("div","Item added to cart",{role:"status"})); button(f.cart,()=>go(showCart)); });
+  });
+}
+function showCart(){ main.append(el("h1","Cart")); table(["Item","Quantity","Total"],[[cart.desc,cart.qty,cart.total]]);
+  button(f.submit,()=>{ const n=f.number(); placed.unshift([n,cart.desc,cart.total,f.status]); go(()=>{ main.append(el("div",f.message(n),{role:"status"})); button(f.list,()=>go(list)); }); }); }
+function list(){ main.append(el("h1",f.list)); table(["Number","Description","Total","Status"],placed); button("Home",()=>go(home)); }
+go(home);
+</script>
+</body>
+</html>
