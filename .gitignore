@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 evidence/
 results.xml
+node_modules/
+test-results/
+playwright-report/

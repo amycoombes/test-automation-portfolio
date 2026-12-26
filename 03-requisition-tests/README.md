@@ -1,4 +1,4 @@
-# Create a requisition: one scenario, four tools
+# Create a requisition: one scenario, five tools
 
 ## The scenario
 
@@ -19,28 +19,34 @@ The SAP version uses the Fiori app *My Purchase Requisitions - New*. The Oracle 
 
 | File | Status |
 |---|---|
+| [Playwright](playwright) | Screen and API tests run and pass against the demo app and server. Not yet run on SAP or Oracle |
 | [Selenium](selenium/test_create_requisition.py) | Runs and passes against the [demo app](selenium/demo-app/index.html). Not yet run on SAP or Oracle |
 | [Worksoft Certify](worksoft/Worksoft_Create_Requisition.xlsx) | Build specification, not run. Not a native export |
 | [Panaya](panaya/Panaya_Create_Requisition.xlsx) | Build specification, not run. Not a native export |
 | [Tricentis Tosca](tricentis-tosca/Tosca_Create_Requisition.xlsx) | Build specification, not run. Not a native export |
 
-Screen labels, values and messages are starting points in all four. Confirm them on your own system.
+Screen labels, values and messages are starting points in all five. Confirm them on your own system.
 
 ## Comparison
 
-| | Selenium | Worksoft Certify | Panaya | Tricentis Tosca |
-|---|---|---|---|---|
-| How it is built | Python code | Steps chosen from learned objects | Recorded, then edited in ScriptBuilder | Scanned modules dragged into a TestCase |
-| How objects are found | Locators written by the engineer | Objects stored in application maps | Captured during recording | Properties chosen in the scan |
-| Waiting | `WebDriverWait` on a condition | Wait step on an object | Auto wait with a timeout | `WaitOn` ActionMode |
-| Changing data | Python values or a data file | Variables and recordsets | Parameters | Buffers, parameters, TestCase-Design |
-| Storing the requisition number | Pattern match on the message | Store, then extract text | Capture screen element, then an expression | `{XB[..]}` inside a Verify |
-| SAP GUI for Windows | No, browser only | Yes | Yes | Yes |
-| Reviewing changes | Text file, line by line in Git | In the tool | In the tool | In the tool |
-| Licence | Open source | Commercial | Commercial | Commercial |
-| Suits | Web applications and teams that code | Business process tests across SAP and other packages | Teams already using Panaya for change analysis and testing | Mixed technology estates that want reusable modules |
+| | Playwright | Selenium | Worksoft Certify | Panaya | Tricentis Tosca |
+|---|---|---|---|---|---|
+| How it is built | TypeScript code | Python code | Steps chosen from learned objects | Recorded, then edited in ScriptBuilder | Scanned modules dragged into a TestCase |
+| How objects are found | Locators by role and label, written by the engineer | Locators written by the engineer | Objects stored in application maps | Captured during recording | Properties chosen in the scan |
+| Waiting | Automatic before each action and check | `WebDriverWait` on a condition | Wait step on an object | Auto wait with a timeout | `WaitOn` ActionMode |
+| Changing data | TypeScript values or a data file | Python values or a data file | Variables and recordsets | Parameters | Buffers, parameters, TestCase-Design |
+| Storing the requisition number | Pattern match on the message | Pattern match on the message | Store, then extract text | Capture screen element, then an expression | `{XB[..]}` inside a Verify |
+| SAP GUI for Windows | No, browser only | No, browser only | Yes | Yes | Yes |
+| API testing | Built in | Needs another library | Not covered here | Not covered here | Not covered here |
+| Reviewing changes | Text file, line by line in Git | Text file, line by line in Git | In the tool | In the tool | In the tool |
+| Licence | Open source | Open source | Commercial | Commercial | Commercial |
+| Suits | Web applications, and teams that want screen and API tests together | Web applications and teams that code | Business process tests across SAP and other packages | Teams already using Panaya for change analysis and testing | Mixed technology estates that want reusable modules |
 
 "Suits" is a judgement, not a benchmark. Score each tool on your own application with the [suitability workbook](../01-application-suitability).
+
+## Run the Playwright tests
+
+See the [Playwright guide](playwright).
 
 ## Run the Selenium test
 

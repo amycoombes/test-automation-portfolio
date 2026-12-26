@@ -1,7 +1,7 @@
 """Create a requisition in SAP and in Oracle Fusion with Selenium.
 
-The same business scenario is specified for Worksoft, Panaya and Tosca in the
-sibling folders. Step numbers (REQ-01 to REQ-08) match across all four.
+The same business scenario is specified for Playwright, Worksoft, Panaya and Tosca in the
+sibling folders. Step numbers (REQ-01 to REQ-08) match across all five.
 
     pytest                      run against the bundled demo app (default)
     REQ_TARGET=live pytest      run against your own SAP / Oracle TEST system
